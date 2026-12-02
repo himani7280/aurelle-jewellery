@@ -1,0 +1,567 @@
+{
+  "Aurelle": {
+    "fonts": {
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+      "classes": {
+        "heading": "font-['Playfair_Display',Georgia,serif]",
+        "accent": "font-['Cormorant_Garamond',Georgia,serif]",
+        "body": "font-['Montserrat',system-ui,sans-serif]"
+      },
+      "variables": {
+        "--font-heading": "'Playfair Display', Georgia, serif",
+        "--font-accent": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'Montserrat', system-ui, sans-serif"
+      }
+    },
+    "templateComponents": {
+      "template-1": {
+        "shared": {
+          "Navbar": "AurelleSiteChrome1",
+          "Footer": "AurelleSiteChrome1",
+          "Media": "AurelleImages1"
+        },
+        "pages": {
+          "home": {
+            "components": [
+              {
+                "key": "Hero",
+                "component": "AurelleHomeHero1"
+              },
+              {
+                "key": "About",
+                "component": "AurelleAbout1"
+              },
+              {
+                "key": "NewArrivals",
+                "component": "AurelleNewArrivals1"
+              },
+              {
+                "key": "GoldDiamond",
+                "component": "AurelleGoldDiamond1"
+              },
+              {
+                "key": "Collections",
+                "component": "AurelleCollections1"
+              },
+              {
+                "key": "Bridal",
+                "component": "AurelleBridal1"
+              },
+              {
+                "key": "Jewellery",
+                "component": "AurelleJewellery1"
+              },
+              {
+                "key": "Contact",
+                "component": "AurelleContact1"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sections": {
+      "SiteChromeContent": {
+        "variants": {
+          "AurelleSiteChrome1": {
+            "metadata": {
+              "title": "AURELLE — Luxury Jewellery | Timeless Radiance",
+              "description": "Discover Aurelle Luxury Jewellery. Bespoke 18K and 22K gold creations, GIA-certified diamond necklaces, bridal couture, and private boutique appointments."
+            },
+            "brand": {
+              "name": "Aurelle Luxury Jewellery",
+              "email": "info@xyz.com",
+              "emailHref": "mailto:info@xyz.com",
+              "fullAddress": "725 Fifth Avenue, Suite 1400, New York, NY 10022, USA"
+            },
+            "header": {
+              "logo": "logo",
+              "logoAlt": "Aurelle Luxury Jewellery",
+              "homeHref": "#home",
+              "homeAriaLabel": "Aurelle Luxury Jewellery Home",
+              "leftNavAriaLabel": "Primary Left Navigation",
+              "rightNavAriaLabel": "Primary Right Navigation",
+              "mobileNavAriaLabel": "Mobile Navigation Drawer",
+              "openMenuAriaLabel": "Open navigation menu",
+              "closeMenuAriaLabel": "Close navigation menu",
+              "contactCta": {
+                "label": "Contact Us",
+                "href": "#contact"
+              },
+              "navLinks": [
+                {
+                  "id": "home",
+                  "label": "Home",
+                  "href": "#home"
+                },
+                {
+                  "id": "about",
+                  "label": "About Us",
+                  "href": "#about"
+                },
+                {
+                  "id": "new-arrivals",
+                  "label": "New Arrivals",
+                  "href": "#new-arrivals"
+                },
+                {
+                  "id": "gold-diamond",
+                  "label": "Gold & Diamond",
+                  "href": "#gold-diamond"
+                },
+                {
+                  "id": "collections",
+                  "label": "Collections",
+                  "href": "#collections"
+                },
+                {
+                  "id": "bridal",
+                  "label": "Bridal",
+                  "href": "#bridal"
+                },
+                {
+                  "id": "jewellery",
+                  "label": "Jewellery",
+                  "href": "#jewellery"
+                },
+                {
+                  "id": "contact",
+                  "label": "Contact Us",
+                  "href": "#contact"
+                }
+              ]
+            },
+            "scrollToTop": {
+              "ariaLabel": "Scroll back to top"
+            },
+            "footer": {
+              "logo": "logo",
+              "logoAlt": "Aurelle Luxury Jewellery",
+              "homeHref": "#home",
+              "homeAriaLabel": "Aurelle Luxury Jewellery Home",
+              "description": "Handcrafted 18K & 22K gold and GIA-certified ethical diamond creations sculpted at our private haute joaillerie atelier since 1998.",
+              "socialAriaPrefix": "Aurelle",
+              "socialLinks": [
+                {
+                  "id": "instagram",
+                  "label": "Instagram",
+                  "href": "https://instagram.com",
+                  "icon": "instagram"
+                },
+                {
+                  "id": "facebook",
+                  "label": "Facebook",
+                  "href": "https://facebook.com",
+                  "icon": "facebook"
+                },
+                {
+                  "id": "youtube",
+                  "label": "YouTube",
+                  "href": "https://youtube.com",
+                  "icon": "youtube"
+                },
+                {
+                  "id": "twitter",
+                  "label": "Twitter",
+                  "href": "https://x.com",
+                  "icon": "twitter"
+                }
+              ],
+              "exploreTitle": "Explore",
+              "exploreLinks": [
+                {
+                  "id": "footer-home",
+                  "label": "Home",
+                  "href": "#home"
+                },
+                {
+                  "id": "footer-about",
+                  "label": "About Us",
+                  "href": "#about"
+                },
+                {
+                  "id": "footer-new-arrivals",
+                  "label": "New Arrivals",
+                  "href": "#new-arrivals"
+                },
+                {
+                  "id": "footer-gold-diamond",
+                  "label": "Gold & Diamond",
+                  "href": "#gold-diamond"
+                }
+              ],
+              "maisonTitle": "Maison",
+              "maisonLinks": [
+                {
+                  "id": "footer-collections",
+                  "label": "Collections",
+                  "href": "#collections"
+                },
+                {
+                  "id": "footer-bridal",
+                  "label": "Bridal",
+                  "href": "#bridal"
+                },
+                {
+                  "id": "footer-jewellery",
+                  "label": "Jewellery",
+                  "href": "#jewellery"
+                },
+                {
+                  "id": "footer-contact",
+                  "label": "Contact Us",
+                  "href": "#contact"
+                }
+              ],
+              "atelierTitle": "Private Atelier",
+              "copyrightPrefix": "Copyright ©",
+              "copyrightCompany": "Aurelle Luxury Jewellery. All Rights Reserved.",
+              "designedByPrefix": "Designed by",
+              "designedByName": "Lestow",
+              "designedByHref": "https://lestow.com"
+            }
+          }
+        }
+      },
+      "Media": {
+        "variants": {
+          "AurelleImages1": {
+            "images": {
+              "logo": "/images/aurelle-logo-full.webp",
+              "atelierSketch": "/images/atelier-sketch.webp",
+              "atelierTools": "/images/atelier-tools.webp",
+              "atelierRing": "/images/atelier-ring.webp",
+              "newArrivalChain": "/images/new-arrival-heavy-diamond.webp",
+              "hoverChain": "/images/hover-diamond-necklace.webp",
+              "newArrivalRing": "/images/new-arrival-ring.webp",
+              "hoverRing": "/images/hover-solitaire-ring.webp",
+              "newArrivalEarringsSunburst": "/images/new-arrival-heavy-emerald.webp",
+              "hoverEarringsSunburst": "/images/hover-emerald-haar.webp",
+              "newArrivalCuff": "/images/new-arrival-cuff.webp",
+              "hoverCuff": "/images/hover-gold-cuff.webp",
+              "newArrivalBaguetteBand": "/images/new-arrival-necklace.webp",
+              "hoverBaguetteBand": "/images/hover-heart-pendant.webp",
+              "newArrivalHoops": "/images/new-arrival-earrings.webp",
+              "hoverHoops": "/images/hover-drop-earrings.webp",
+              "newArrivalBraidedBracelet": "/images/new-arrival-heavy-chandelier.webp",
+              "hoverBraidedBracelet": "/images/hover-pearl-choker.webp",
+              "jewelleryRings": "/images/jewellery-rings.webp",
+              "jewelleryRingsHover": "/images/jewellery-rings-hover.webp",
+              "jewelleryNecklaces": "/images/jewellery-necklaces.webp",
+              "jewelleryNecklacesHover": "/images/jewellery-necklaces-hover.webp",
+              "jewelleryEarrings": "/images/jewellery-earrings.webp",
+              "jewelleryEarringsHover": "/images/jewellery-earrings-hover.webp",
+              "jewelleryBracelets": "/images/jewellery-bracelets.webp",
+              "jewelleryBraceletsHover": "/images/jewellery-bracelets-hover.webp",
+              "collectionRoyalHeritage": "/images/collection-royal-heritage.webp",
+              "collectionNocturne": "/images/collection-nocturne.webp",
+              "collectionSculpturalGold": "/images/collection-sculptural-gold.webp",
+              "bridalEmeraldSuite": "/images/bridal-emerald-suite.webp",
+              "goldDiamondDiamonds": "/images/gold-diamond-diamonds.webp",
+              "goldDiamond22k": "/images/gold-diamond-22k.webp",
+              "boutiqueMarble": "/images/boutique-marble.webp"
+            },
+            "videos": {
+              "heroRing": "/videos/hero-ring.mp4"
+            }
+          }
+        }
+      },
+      "Hero": {
+        "variants": {
+          "AurelleHomeHero1": {
+            "sectionId": "home",
+            "ariaLabel": "Aurelle Luxury Jewellery Showcase",
+            "video": "heroRing",
+            "videoType": "video/mp4"
+          }
+        }
+      },
+      "About": {
+        "variants": {
+          "AurelleAbout1": {
+            "sectionId": "about",
+            "eyebrow": "ABOUT US",
+            "titleLine1": "A LEGACY OF",
+            "titleLine2": "ARTISTRY",
+            "tagline": "Handcrafted in 18K gold and ethical diamonds since 1998.",
+            "description": "Every Aurelle creation is hand-sculpted in our private atelier—uniting timeless goldsmithing heritage with modern precision to craft heirlooms designed to endure across generations.",
+            "stats": [
+              {
+                "id": "heritage-years",
+                "target": 25,
+                "suffix": "+",
+                "line1": "Years of",
+                "line2": "Heritage"
+              },
+              {
+                "id": "gia-certified",
+                "target": 100,
+                "suffix": "%",
+                "line1": "GIA",
+                "line2": "Certified"
+              },
+              {
+                "id": "bespoke-creations",
+                "target": 500,
+                "suffix": "+",
+                "line1": "Bespoke",
+                "line2": "Creations"
+              }
+            ],
+            "cta": {
+              "label": "CONTACT US",
+              "href": "#contact"
+            },
+            "images": {
+              "sketch": {
+                "key": "atelierSketch",
+                "alt": "Aurelle master designer sketching a high jewellery diamond necklace"
+              },
+              "tools": {
+                "key": "atelierTools",
+                "alt": "Master artisan hand-crafting a luxury engraved gold ring"
+              },
+              "ring": {
+                "key": "atelierRing",
+                "alt": "Finished 18K gold and ethical diamond solitaire ring on dark stone"
+              }
+            }
+          }
+        }
+      },
+      "NewArrivals": {
+        "variants": {
+          "AurelleNewArrivals1": {
+            "sectionId": "new-arrivals",
+            "eyebrow": "LATEST CREATIONS",
+            "title": "NEW ARRIVALS",
+            "autoPlayMs": 2800,
+            "controls": {
+              "prevAriaLabel": "Previous creation",
+              "nextAriaLabel": "Next creation"
+            },
+            "filterResetPrefix": "Showing",
+            "filterResetSuffix": "· View All",
+            "hoverAltSuffix": "worn on model",
+            "items": [
+              {
+                "id": "heritage-gold-chain",
+                "name": "Aurelle Heritage Gold Chain",
+                "subtitle": "18K Sculpted Liquid-Drape Collar Necklace",
+                "category": "Necklaces",
+                "metal": "18K Yellow Gold",
+                "image": "newArrivalChain",
+                "hoverImage": "hoverChain"
+              },
+              {
+                "id": "toi-et-moi-diamond-ring",
+                "name": "Toi et Moi Diamond Ring",
+                "subtitle": "18K Gold Twin-Solitaire Pavé Bypass Ring",
+                "category": "Rings",
+                "metal": "18K Yellow & White Gold",
+                "image": "newArrivalRing",
+                "hoverImage": "hoverRing"
+              },
+              {
+                "id": "soleil-sunburst-earrings",
+                "name": "Soleil Sunburst Earrings",
+                "subtitle": "18K Sculpted Fluted Gold Fan Drop Earrings",
+                "category": "Earrings",
+                "metal": "18K Yellow Gold",
+                "image": "newArrivalEarringsSunburst",
+                "hoverImage": "hoverEarringsSunburst"
+              },
+              {
+                "id": "royal-filigree-diamond-cuff",
+                "name": "Royal Filigree Diamond Cuff",
+                "subtitle": "18K Openwork Gold & Solitaire Diamond Bangle",
+                "category": "Bracelets",
+                "metal": "18K Filigree Gold",
+                "image": "newArrivalCuff",
+                "hoverImage": "hoverCuff"
+              },
+              {
+                "id": "baguette-diamond-band",
+                "name": "Baguette Diamond Band",
+                "subtitle": "18K Beaded Gold & Triple Baguette Ring",
+                "category": "Rings",
+                "metal": "18K Beaded Gold",
+                "image": "newArrivalBaguetteBand",
+                "hoverImage": "hoverBaguetteBand"
+              },
+              {
+                "id": "etoile-sculpted-gold-hoops",
+                "name": "Étoile Sculpted Gold Hoops",
+                "subtitle": "18K Two-Tone Rope-Edged Oval Hoops",
+                "category": "Earrings",
+                "metal": "18K Yellow & White Gold",
+                "image": "newArrivalHoops",
+                "hoverImage": "hoverHoops"
+              },
+              {
+                "id": "sovereign-braided-bracelet",
+                "name": "Sovereign Braided Bracelet",
+                "subtitle": "18K Hand-Braided Gold & Signature Toggle Bracelet",
+                "category": "Bracelets",
+                "metal": "18K Braided Gold",
+                "image": "newArrivalBraidedBracelet",
+                "hoverImage": "hoverBraidedBracelet"
+              }
+            ]
+          }
+        }
+      },
+      "Jewellery": {
+        "variants": {
+          "AurelleJewellery1": {
+            "sectionId": "jewellery",
+            "eyebrow": "FINE CATEGORIES",
+            "title": "JEWELLERY",
+            "panels": [
+              {
+                "id": "rings",
+                "title": "Rings",
+                "category": "Rings",
+                "image": "jewelleryRings",
+                "hoverImage": "jewelleryRingsHover",
+                "alt": "Aurelle Luxury 18K Gold and Diamond Rings Collection",
+                "hoverAlt": "Aurelle 18K Gold Solitaire Diamond Ring — Top Crown Angle"
+              },
+              {
+                "id": "necklaces",
+                "title": "Necklaces",
+                "category": "Necklaces",
+                "image": "jewelleryNecklaces",
+                "hoverImage": "jewelleryNecklacesHover",
+                "alt": "Aurelle Sculpted Gold and Diamond Necklaces Collection",
+                "hoverAlt": "Aurelle Pear-Diamond Chandelier Necklace — Overhead Flat-Lay Angle"
+              },
+              {
+                "id": "earrings",
+                "title": "Earrings",
+                "category": "Earrings",
+                "image": "jewelleryEarrings",
+                "hoverImage": "jewelleryEarringsHover",
+                "alt": "Aurelle Cascading Diamond Drop Earrings Collection",
+                "hoverAlt": "Aurelle Diamond Chandelier Drop Earrings — Side Gallery Angle"
+              },
+              {
+                "id": "bracelets",
+                "title": "Bracelets",
+                "category": "Bracelets",
+                "image": "jewelleryBracelets",
+                "hoverImage": "jewelleryBraceletsHover",
+                "alt": "Aurelle Handcrafted 22K Gold Bracelets and Bangles Collection",
+                "hoverAlt": "Aurelle 22K Gold Marquise Diamond Wave Cuff — Elevated Oblique Angle"
+              }
+            ]
+          }
+        }
+      },
+      "Collections": {
+        "variants": {
+          "AurelleCollections1": {
+            "sectionId": "collections",
+            "eyebrow": "SIGNATURE EDITIONS",
+            "title": "COLLECTIONS",
+            "items": [
+              {
+                "id": "royal-heritage",
+                "number": "01",
+                "title": "ROYAL HERITAGE",
+                "image": "collectionRoyalHeritage",
+                "alt": "Aurelle Royal Heritage — Colombian emerald and white diamond royal suite",
+                "categoryFilter": "Necklaces"
+              },
+              {
+                "id": "nocturne",
+                "number": "02",
+                "title": "NOCTURNE",
+                "image": "collectionNocturne",
+                "alt": "Aurelle Nocturne — Brilliant white diamond evening collar in midnight mist",
+                "categoryFilter": "Rings"
+              },
+              {
+                "id": "sculptural-gold",
+                "number": "03",
+                "title": "SCULPTURAL GOLD",
+                "image": "collectionSculpturalGold",
+                "alt": "Aurelle Sculptural Gold — 22K sculpted golden lotus collar and drop earrings",
+                "categoryFilter": "Bracelets"
+              }
+            ]
+          }
+        }
+      },
+      "Bridal": {
+        "variants": {
+          "AurelleBridal1": {
+            "sectionId": "bridal",
+            "title": "BRIDAL",
+            "tagline": "Bespoke High Jewellery",
+            "zoomScale": 2.4,
+            "image": "bridalEmeraldSuite",
+            "imageAlt": "Aurelle Royal Bridal Emerald, Polki Diamond and 18K Gold Suite on Black Velvet",
+            "cta": {
+              "label": "BOOK APPOINTMENT",
+              "href": "#contact"
+            }
+          }
+        }
+      },
+      "GoldDiamond": {
+        "variants": {
+          "AurelleGoldDiamond1": {
+            "sectionId": "gold-diamond",
+            "cards": [
+              {
+                "id": "diamonds",
+                "eyebrow": "01 / PURITY",
+                "title": "DIAMONDS",
+                "image": "goldDiamondDiamonds",
+                "alt": "Aurelle GIA Certified White Cut Diamonds on Obsidian Silk",
+                "ctaLabel": "Contact Us",
+                "ctaHref": "#contact"
+              },
+              {
+                "id": "gold",
+                "eyebrow": "02 / CRAFTSMANSHIP",
+                "title": "22K GOLD",
+                "image": "goldDiamond22k",
+                "alt": "Aurelle Handcrafted 22K Solid Gold Chain and Sculpted Gold Hoops",
+                "ctaLabel": "Contact Us",
+                "ctaHref": "#contact"
+              }
+            ]
+          }
+        }
+      },
+      "Contact": {
+        "variants": {
+          "AurelleContact1": {
+            "sectionId": "contact",
+            "eyebrow": "PRIVATE CONCIERGE",
+            "title": "CONTACT",
+            "image": "boutiqueMarble",
+            "imageAlt": "Aurelle Luxury Jewellery Private Flagship Boutique",
+            "form": {
+              "nameLabel": "Name",
+              "namePlaceholder": "Name",
+              "emailLabel": "Email",
+              "emailPlaceholder": "Email",
+              "messageLabel": "Message",
+              "messagePlaceholder": "Message",
+              "submitLabel": "SEND",
+              "successBadge": "Message Received",
+              "successGreetingPrefix": "Thank you,",
+              "successTextBefore": "Our Aurelle Private Concierge will respond to",
+              "successTextAfter": "shortly.",
+              "resetLabel": "Send Another"
+            }
+          }
+        }
+      }
+    }
+  }
+}
