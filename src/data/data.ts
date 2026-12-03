@@ -1,12 +1,5 @@
 import rawData from "./data.json";
 
-export type JewelleryCategory =
-  | "All"
-  | "Necklaces"
-  | "Rings"
-  | "Earrings"
-  | "Bracelets";
-
 export type SocialIconKey = "instagram" | "facebook" | "youtube" | "twitter";
 
 export type HomeComponentKey =
@@ -19,36 +12,34 @@ export type HomeComponentKey =
   | "GoldDiamond"
   | "Contact";
 
-export interface FontConfig {
+interface FontConfig {
   stylesheet: string;
   classes: {
     heading: string;
     accent: string;
     body: string;
   };
-  variables: Record<string, string>;
 }
 
-export interface NavLinkItem {
+interface NavLinkItem {
   id: string;
   label: string;
   href: string;
 }
 
-export interface SocialLinkItem {
+interface SocialLinkItem {
   id: string;
   label: string;
   href: string;
   icon: SocialIconKey;
 }
 
-export interface SiteChromeVariant {
+interface SiteChromeVariant {
   metadata: {
     title: string;
     description: string;
   };
   brand: {
-    name: string;
     email: string;
     emailHref: string;
     fullAddress: string;
@@ -93,12 +84,12 @@ export interface SiteChromeVariant {
   };
 }
 
-export interface MediaVariant {
+interface MediaVariant {
   images: Record<string, string>;
   videos: Record<string, string>;
 }
 
-export interface HeroVariant {
+interface HeroVariant {
   sectionId: string;
   ariaLabel: string;
   video: MediaVideoKey;
@@ -113,7 +104,7 @@ export interface AboutStatItem {
   line2: string;
 }
 
-export interface AboutVariant {
+interface AboutVariant {
   sectionId: string;
   eyebrow: string;
   titleLine1: string;
@@ -132,17 +123,16 @@ export interface AboutVariant {
   };
 }
 
-export interface NewArrivalItem {
+interface NewArrivalItem {
   id: string;
   name: string;
   subtitle: string;
-  category: Exclude<JewelleryCategory, "All">;
   metal: string;
   image: MediaImageKey;
   hoverImage: MediaImageKey;
 }
 
-export interface NewArrivalsVariant {
+interface NewArrivalsVariant {
   sectionId: string;
   eyebrow: string;
   title: string;
@@ -151,46 +141,41 @@ export interface NewArrivalsVariant {
     prevAriaLabel: string;
     nextAriaLabel: string;
   };
-  filterResetPrefix: string;
-  filterResetSuffix: string;
   hoverAltSuffix: string;
   items: NewArrivalItem[];
 }
 
-export interface JewelleryPanelItem {
+interface JewelleryPanelItem {
   id: string;
   title: string;
-  category: Exclude<JewelleryCategory, "All">;
   image: MediaImageKey;
   hoverImage: MediaImageKey;
   alt: string;
   hoverAlt: string;
 }
 
-export interface JewelleryVariant {
+interface JewelleryVariant {
   sectionId: string;
   eyebrow: string;
   title: string;
   panels: JewelleryPanelItem[];
 }
 
-export interface CollectionCardItem {
+interface CollectionCardItem {
   id: string;
-  number: string;
   title: string;
   image: MediaImageKey;
   alt: string;
-  categoryFilter: JewelleryCategory;
 }
 
-export interface CollectionsVariant {
+interface CollectionsVariant {
   sectionId: string;
   eyebrow: string;
   title: string;
   items: CollectionCardItem[];
 }
 
-export interface BridalVariant {
+interface BridalVariant {
   sectionId: string;
   title: string;
   tagline: string;
@@ -203,7 +188,7 @@ export interface BridalVariant {
   };
 }
 
-export interface GoldDiamondCardItem {
+interface GoldDiamondCardItem {
   id: "diamonds" | "gold";
   eyebrow: string;
   title: string;
@@ -213,12 +198,12 @@ export interface GoldDiamondCardItem {
   ctaHref: string;
 }
 
-export interface GoldDiamondVariant {
+interface GoldDiamondVariant {
   sectionId: string;
   cards: GoldDiamondCardItem[];
 }
 
-export interface ContactVariant {
+interface ContactVariant {
   sectionId: string;
   eyebrow: string;
   title: string;
@@ -240,15 +225,15 @@ export interface ContactVariant {
   };
 }
 
-export interface TemplateComponentEntry {
+interface TemplateComponentEntry {
   key: HomeComponentKey;
   component: string;
 }
 
-export type MediaImageKey =
+type MediaImageKey =
   keyof typeof rawData.Aurelle.sections.Media.variants.AurelleImages1.images;
 
-export type MediaVideoKey =
+type MediaVideoKey =
   keyof typeof rawData.Aurelle.sections.Media.variants.AurelleImages1.videos;
 
 // Resolve active template variant keys from JSON

@@ -81,6 +81,31 @@ export default function Navbar() {
   const handleScrollToTop = () => {
     setActiveSection(PAGE_SECTION_ORDER[0] ?? "home");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.replaceState(null, "", header.homeHref);
+  };
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    href: string,
+    closeMobile = false
+  ) => {
+    if (!href.startsWith("#")) return;
+    e.preventDefault();
+    setActiveSection(sectionId);
+    if (closeMobile) {
+      setMobileOpen(false);
+    }
+
+    const targetId = href.slice(1);
+    if (targetId === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document
+        .getElementById(targetId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", href);
   };
 
   const wingSurface = scrolled
@@ -109,7 +134,7 @@ export default function Navbar() {
         >
           <a
             href={header.homeHref}
-            onClick={() => setActiveSection("home")}
+            onClick={(e) => handleNavClick(e, "home", header.homeHref)}
             aria-label={header.homeAriaLabel}
             className="inline-flex items-center py-0 focus:outline-none shrink-0"
           >
@@ -123,7 +148,9 @@ export default function Navbar() {
           <div className="flex items-center gap-3 sm:gap-4">
             <a
               href={header.contactCta.href}
-              onClick={() => setActiveSection("contact")}
+              onClick={(e) =>
+                handleNavClick(e, "contact", header.contactCta.href)
+              }
               className="hidden sm:inline-flex items-center gap-2.5 bg-[#C9A253] hover:bg-[#E5C573] text-[#0B0909] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-colors cursor-pointer"
             >
               <span>{header.contactCta.label}</span>
@@ -152,7 +179,7 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id, item.href)}
                   className={`relative py-1 text-sm uppercase tracking-[0.07em] 2xl:tracking-[0.1em] whitespace-nowrap transition-colors duration-300 ${
                     isActive
                       ? "text-[#E5C573] font-semibold"
@@ -178,7 +205,7 @@ export default function Navbar() {
           <div className="relative z-30 shrink-0 mx-2 flex items-center justify-center overflow-visible">
             <a
               href={header.homeHref}
-              onClick={() => setActiveSection("home")}
+              onClick={(e) => handleNavClick(e, "home", header.homeHref)}
               aria-label={header.homeAriaLabel}
               className="group relative flex items-center justify-center focus:outline-none"
             >
@@ -201,7 +228,7 @@ export default function Navbar() {
                   <a
                     key={item.id}
                     href={item.href}
-                    onClick={() => setActiveSection(item.id)}
+                    onClick={(e) => handleNavClick(e, item.id, item.href)}
                     className={`inline-flex items-center gap-2.5 px-5 py-2.5 text-sm uppercase tracking-[0.14em] whitespace-nowrap font-semibold transition-colors cursor-pointer ${
                       isActive
                         ? "bg-[#FFFFFF] text-[#0B0909]"
@@ -217,7 +244,7 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id, item.href)}
                   className={`relative py-1 text-sm uppercase tracking-[0.07em] 2xl:tracking-[0.1em] whitespace-nowrap transition-colors duration-300 ${
                     isActive
                       ? "text-[#E5C573] font-semibold"
@@ -264,10 +291,7 @@ export default function Navbar() {
           <div className="bg-[#2E4540] px-4 py-1.5 border-b border-[#C9A253]/40 flex items-center justify-between shrink-0">
             <a
               href={header.homeHref}
-              onClick={() => {
-                setActiveSection("home");
-                setMobileOpen(false);
-              }}
+              onClick={(e) => handleNavClick(e, "home", header.homeHref, true)}
               className="inline-flex items-center py-0 focus:outline-none"
             >
               <img
@@ -295,10 +319,9 @@ export default function Navbar() {
                   <a
                     key={item.id}
                     href={item.href}
-                    onClick={() => {
-                      setActiveSection(item.id);
-                      setMobileOpen(false);
-                    }}
+                    onClick={(e) =>
+                      handleNavClick(e, item.id, item.href, true)
+                    }
                     className={`group flex items-center justify-between py-2 px-1.5 border-b border-[#2E4540]/70 transition-all duration-300 ${
                       isActive
                         ? "text-[#E5C573] font-semibold"
@@ -330,10 +353,9 @@ export default function Navbar() {
         <div className="px-4 py-4 bg-[#2E4540]/35 border-t border-[#C9A253]/30 shrink-0">
           <a
             href={header.contactCta.href}
-            onClick={() => {
-              setActiveSection("contact");
-              setMobileOpen(false);
-            }}
+            onClick={(e) =>
+              handleNavClick(e, "contact", header.contactCta.href, true)
+            }
             className="w-full inline-flex items-center justify-center gap-2.5 py-3 px-6 bg-[#C9A253] hover:bg-[#E5C573] text-[#0B0909] text-sm font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
           >
             <span>{header.contactCta.label}</span>

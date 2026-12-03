@@ -24,7 +24,7 @@ export default function CraftsmanshipSection() {
   return (
     <section
       id={GOLD_DIAMOND_DATA.sectionId}
-      className="relative w-full bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
+      className="relative w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
     >
       {/* Split craftsmanship showcase */}
       <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#2E4540]/75">

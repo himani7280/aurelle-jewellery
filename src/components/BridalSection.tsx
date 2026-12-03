@@ -35,7 +35,7 @@ export default function BridalSection() {
   return (
     <section
       id={BRIDAL_DATA.sectionId}
-      className="relative w-full bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
+      className="relative w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
     >
       <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[340px] sm:min-h-[400px] md:min-h-[440px] lg:min-h-[480px] xl:min-h-[520px]">
         {/* Bridal zoom visual */}

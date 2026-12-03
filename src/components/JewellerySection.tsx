@@ -2,7 +2,13 @@
 
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { AURELLE_FONTS, JEWELLERY_DATA, getImageSrc } from "@/data/data";
+import { ArrowRight } from "lucide-react";
+import {
+  AURELLE_FONTS,
+  CONTACT_DATA,
+  JEWELLERY_DATA,
+  getImageSrc,
+} from "@/data/data";
 
 export default function JewellerySection() {
   const [activePanel, setActivePanel] = useState<string | null>(null);
@@ -11,7 +17,7 @@ export default function JewellerySection() {
   return (
     <section
       id={JEWELLERY_DATA.sectionId}
-      className="w-full bg-[#2E4540] border-t border-[#C9A253]/40 overflow-hidden"
+      className="w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#2E4540] border-t border-[#C9A253]/40 overflow-hidden"
     >
       {/* Section header */}
       <motion.div
@@ -98,14 +104,42 @@ export default function JewellerySection() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0909]/92 via-[#0B0909]/22 to-transparent pointer-events-none z-10" />
 
-              <div className="absolute bottom-2.5 sm:bottom-3.5 left-4 xl:left-6 z-20">
-                <h3
-                  className={`${AURELLE_FONTS.classes.heading} text-2xl sm:text-[1.8rem] font-normal tracking-[0.02em] transition-colors duration-300 ${
-                    isRevealed ? "text-[#E5C573]" : "text-[#FFFFFF]"
-                  }`}
-                >
-                  {panel.title}
-                </h3>
+              <div className="absolute bottom-2.5 sm:bottom-3.5 left-4 right-4 xl:left-6 xl:right-6 z-20">
+                <div className="flex items-center gap-3">
+                  <h3
+                    className={`${AURELLE_FONTS.classes.heading} text-2xl sm:text-[1.8rem] font-normal tracking-[0.02em] transition-colors duration-300 ${
+                      isRevealed ? "text-[#E5C573]" : "text-[#FFFFFF]"
+                    }`}
+                  >
+                    {panel.title}
+                  </h3>
+                  <a
+                    href={`#${CONTACT_DATA.sectionId}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      document
+                        .getElementById(CONTACT_DATA.sectionId)
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                      window.history.replaceState(
+                        null,
+                        "",
+                        `#${CONTACT_DATA.sectionId}`
+                      );
+                    }}
+                    aria-label={`Contact us about ${panel.title}`}
+                    className={`w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full border flex items-center justify-center transition-all duration-300 cursor-pointer ${
+                      isRevealed
+                        ? "border-[#E5C573] bg-[#C9A253] text-[#0B0909] hover:bg-[#E5C573] translate-x-0.5"
+                        : "border-[#C9A253]/70 bg-[#0B0909]/45 text-[#E5C573] hover:bg-[#C9A253] hover:border-[#C9A253] hover:text-[#0B0909]"
+                    }`}
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
                 {isRevealed ? (
                   <motion.div
                     layoutId="jewellery-active-bar"

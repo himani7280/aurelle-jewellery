@@ -1,35 +1,42 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AURELLE_FONTS,
+  CONTACT_DATA,
   NEW_ARRIVALS_DATA,
-  JewelleryCategory,
   getImageSrc,
 } from "@/data/data";
 
-interface NewArrivalsSectionProps {
-  selectedCategory: JewelleryCategory;
-  onSelectCategory: (category: JewelleryCategory) => void;
-}
-
-export default function NewArrivalsSection({
-  selectedCategory,
-  onSelectCategory,
-}: NewArrivalsSectionProps) {
+export default function NewArrivalsSection() {
   const [perView, setPerView] = useState(4);
   const [paused, setPaused] = useState(false);
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
   const lastPointerTypeRef = useRef<string>("mouse");
 
-  const items =
-    selectedCategory === "All"
-      ? NEW_ARRIVALS_DATA.items
-      : NEW_ARRIVALS_DATA.items.filter(
-          (item) => item.category === selectedCategory
-        );
+  const handleCardClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    cardKey: string
+  ) => {
+    e.preventDefault();
+    const canHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (!canHover || lastPointerTypeRef.current !== "mouse") {
+      setRevealedKey((prev) => (prev === cardKey ? null : cardKey));
+      return;
+    }
+
+    document
+      .getElementById(CONTACT_DATA.sectionId)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${CONTACT_DATA.sectionId}`);
+  };
+
+  const items = NEW_ARRIVALS_DATA.items;
 
   const total = items.length;
   const canSlide = total > perView;
@@ -52,7 +59,7 @@ export default function NewArrivalsSection({
   useEffect(() => {
     setInstantReset(true);
     setSlideIndex(canSlide ? total : 0);
-  }, [selectedCategory, canSlide, total]);
+  }, [canSlide, total]);
 
   useEffect(() => {
     if (!instantReset) return;
@@ -98,7 +105,7 @@ export default function NewArrivalsSection({
       id={NEW_ARRIVALS_DATA.sectionId}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative w-full bg-[#2E4540] border-t border-[#C9A253]/40 overflow-hidden"
+      className="relative w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#2E4540] border-t border-[#C9A253]/40 overflow-hidden"
     >
       <div className="w-full max-w-[1600px] mx-auto px-4 xl:px-6 pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-12 lg:pb-14">
         {/* Section header */}
@@ -125,24 +132,6 @@ export default function NewArrivalsSection({
             <span className="w-20 h-[1.5px] bg-[#E5C573]" />
             <span className="w-10 h-px bg-[#0B0909]/45" />
           </div>
-
-          <AnimatePresence>
-            {selectedCategory !== "All" && (
-              <motion.button
-                key="reset-category"
-                layout
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                type="button"
-                onClick={() => onSelectCategory("All")}
-                className="mt-5 text-sm uppercase tracking-[0.16em] text-[#E5C573] hover:text-[#FFFFFF] border-b border-[#E5C573] pb-1 transition-colors cursor-pointer"
-              >
-                {NEW_ARRIVALS_DATA.filterResetPrefix} {selectedCategory}{" "}
-                {NEW_ARRIVALS_DATA.filterResetSuffix}
-              </motion.button>
-            )}
-          </AnimatePresence>
 
           {canSlide && (
             <div className="mt-6 sm:mt-0 sm:absolute sm:right-0 sm:bottom-0 flex items-center gap-2.5">
@@ -213,55 +202,52 @@ export default function NewArrivalsSection({
                       onPointerDown={(e) => {
                         lastPointerTypeRef.current = e.pointerType;
                       }}
-                      onClick={() => {
-                        const canHover = window.matchMedia(
-                          "(hover: hover) and (pointer: fine)"
-                        ).matches;
-                        if (!canHover || lastPointerTypeRef.current !== "mouse") {
-                          setRevealedKey((prev) =>
-                            prev === cardKey ? null : cardKey
-                          );
-                        }
-                      }}
-                      className="flex flex-col items-center cursor-pointer select-none"
+                      className="select-none"
                     >
-                      <div
-                        className={`relative w-full aspect-[4/4.1] sm:aspect-[4/4.3] lg:aspect-[4/4.5] overflow-hidden bg-[#0B0909] border shadow-[0_18px_42px_rgba(11,9,9,0.45)] transition-all duration-500 ${
-                          isRevealed
-                            ? "border-[#E5C573]"
-                            : "border-[#C9A253]/40 hover:border-[#E5C573]/80"
-                        }`}
+                      <a
+                        href={`#${CONTACT_DATA.sectionId}`}
+                        onClick={(e) => handleCardClick(e, cardKey)}
+                        aria-label={`Contact us about ${piece.name}`}
+                        className="w-full flex flex-col items-center cursor-pointer"
                       >
-                        <img
-                          src={getImageSrc(piece.image)}
-                          alt={`${piece.name} — ${piece.subtitle}`}
-                          className={`w-full h-full object-cover object-center transition-transform duration-700 ease-out ${
+                        <div
+                          className={`relative w-full aspect-[4/4.1] sm:aspect-[4/4.3] lg:aspect-[4/4.5] overflow-hidden bg-[#0B0909] border shadow-[0_18px_42px_rgba(11,9,9,0.45)] transition-all duration-500 ${
                             isRevealed
-                              ? "-translate-x-8 scale-105"
-                              : "translate-x-0 scale-100"
-                          }`}
-                        />
-                        <img
-                          src={getImageSrc(piece.hoverImage)}
-                          alt={`${piece.name} ${NEW_ARRIVALS_DATA.hoverAltSuffix}`}
-                          className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isRevealed ? "translate-x-0" : "translate-x-full"
-                          }`}
-                        />
-                      </div>
-
-                      <div className="mt-3 sm:mt-4 w-full text-center px-1">
-                        <h3
-                          className={`${AURELLE_FONTS.classes.accent} text-[20px] sm:text-[22px] font-medium tracking-[0.02em] transition-colors line-clamp-1 ${
-                            isRevealed ? "text-[#E5C573]" : "text-[#FFFFFF]"
+                              ? "border-[#E5C573]"
+                              : "border-[#C9A253]/40 hover:border-[#E5C573]/80"
                           }`}
                         >
-                          {piece.name}
-                        </h3>
-                        <p className="mt-0.5 text-sm uppercase tracking-[0.08em] text-[#E5C573]/90 font-normal line-clamp-1">
-                          {piece.metal}
-                        </p>
-                      </div>
+                          <img
+                            src={getImageSrc(piece.image)}
+                            alt={`${piece.name} — ${piece.subtitle}`}
+                            className={`w-full h-full object-cover object-center transition-transform duration-700 ease-out ${
+                              isRevealed
+                                ? "-translate-x-8 scale-105"
+                                : "translate-x-0 scale-100"
+                            }`}
+                          />
+                          <img
+                            src={getImageSrc(piece.hoverImage)}
+                            alt={`${piece.name} ${NEW_ARRIVALS_DATA.hoverAltSuffix}`}
+                            className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                              isRevealed ? "translate-x-0" : "translate-x-full"
+                            }`}
+                          />
+                        </div>
+
+                        <div className="mt-3 sm:mt-4 w-full text-center px-1">
+                          <h3
+                            className={`${AURELLE_FONTS.classes.accent} text-[20px] sm:text-[22px] font-medium tracking-[0.02em] transition-colors line-clamp-1 ${
+                              isRevealed ? "text-[#E5C573]" : "text-[#FFFFFF]"
+                            }`}
+                          >
+                            {piece.name}
+                          </h3>
+                          <p className="mt-0.5 text-sm uppercase tracking-[0.08em] text-[#E5C573]/90 font-normal line-clamp-1">
+                            {piece.metal}
+                          </p>
+                        </div>
+                      </a>
                     </article>
                   </div>
                 );

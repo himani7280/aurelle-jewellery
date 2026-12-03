@@ -56,7 +56,7 @@ export default function AboutSection() {
   return (
     <section
       id={ABOUT_DATA.sectionId}
-      className="relative w-full bg-[#0B0909] border-t border-[#C9A253]/30 overflow-hidden"
+      className="relative w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#0B0909] border-t border-[#C9A253]/30 overflow-hidden"
     >
       <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 lg:divide-x lg:divide-[#2E4540]/70 min-h-0 lg:min-h-[540px] xl:min-h-[600px]">
         {/* Editorial copy column */}

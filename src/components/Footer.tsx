@@ -21,6 +21,23 @@ export default function Footer() {
   const { footer, brand } = SITE_CHROME;
   const logoSrc = getImageSrc(footer.logo);
 
+  const handleSectionLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (!href.startsWith("#")) return;
+    e.preventDefault();
+    const targetId = href.slice(1);
+    if (targetId === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document
+        .getElementById(targetId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", href);
+  };
+
   return (
     <footer className="relative bg-[#2E4540] border-t border-[#C9A253]/50 overflow-hidden">
       <div className="w-full max-w-[1600px] mx-auto px-4 xl:px-6 pt-8 sm:pt-9 pb-6 sm:pb-7">
@@ -35,6 +52,7 @@ export default function Footer() {
           >
             <a
               href={footer.homeHref}
+              onClick={(e) => handleSectionLinkClick(e, footer.homeHref)}
               aria-label={footer.homeAriaLabel}
               className="inline-flex items-center focus:outline-none"
             >
@@ -86,6 +104,7 @@ export default function Footer() {
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    onClick={(e) => handleSectionLinkClick(e, item.href)}
                     className="text-sm text-[#FFFFFF]/90 hover:text-[#E5C573] transition-colors"
                   >
                     {item.label}
@@ -113,6 +132,7 @@ export default function Footer() {
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    onClick={(e) => handleSectionLinkClick(e, item.href)}
                     className="text-sm text-[#FFFFFF]/90 hover:text-[#E5C573] transition-colors"
                   >
                     {item.label}

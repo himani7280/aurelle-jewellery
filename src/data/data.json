@@ -6,11 +6,6 @@
         "heading": "font-['Playfair_Display',Georgia,serif]",
         "accent": "font-['Cormorant_Garamond',Georgia,serif]",
         "body": "font-['Montserrat',system-ui,sans-serif]"
-      },
-      "variables": {
-        "--font-heading": "'Playfair Display', Georgia, serif",
-        "--font-accent": "'Cormorant Garamond', Georgia, serif",
-        "--font-body": "'Montserrat', system-ui, sans-serif"
       }
     },
     "templateComponents": {
@@ -69,7 +64,6 @@
               "description": "Discover Aurelle Luxury Jewellery. Bespoke 18K and 22K gold creations, GIA-certified diamond necklaces, bridal couture, and private boutique appointments."
             },
             "brand": {
-              "name": "Aurelle Luxury Jewellery",
               "email": "info@xyz.com",
               "emailHref": "mailto:info@xyz.com",
               "fullAddress": "725 Fifth Avenue, Suite 1400, New York, NY 10022, USA"
@@ -341,15 +335,12 @@
               "prevAriaLabel": "Previous creation",
               "nextAriaLabel": "Next creation"
             },
-            "filterResetPrefix": "Showing",
-            "filterResetSuffix": "· View All",
             "hoverAltSuffix": "worn on model",
             "items": [
               {
                 "id": "heritage-gold-chain",
                 "name": "Aurelle Heritage Gold Chain",
                 "subtitle": "18K Sculpted Liquid-Drape Collar Necklace",
-                "category": "Necklaces",
                 "metal": "18K Yellow Gold",
                 "image": "newArrivalChain",
                 "hoverImage": "hoverChain"
@@ -358,7 +349,6 @@
                 "id": "toi-et-moi-diamond-ring",
                 "name": "Toi et Moi Diamond Ring",
                 "subtitle": "18K Gold Twin-Solitaire Pavé Bypass Ring",
-                "category": "Rings",
                 "metal": "18K Yellow & White Gold",
                 "image": "newArrivalRing",
                 "hoverImage": "hoverRing"
@@ -367,7 +357,6 @@
                 "id": "soleil-sunburst-earrings",
                 "name": "Soleil Sunburst Earrings",
                 "subtitle": "18K Sculpted Fluted Gold Fan Drop Earrings",
-                "category": "Earrings",
                 "metal": "18K Yellow Gold",
                 "image": "newArrivalEarringsSunburst",
                 "hoverImage": "hoverEarringsSunburst"
@@ -376,7 +365,6 @@
                 "id": "royal-filigree-diamond-cuff",
                 "name": "Royal Filigree Diamond Cuff",
                 "subtitle": "18K Openwork Gold & Solitaire Diamond Bangle",
-                "category": "Bracelets",
                 "metal": "18K Filigree Gold",
                 "image": "newArrivalCuff",
                 "hoverImage": "hoverCuff"
@@ -385,7 +373,6 @@
                 "id": "baguette-diamond-band",
                 "name": "Baguette Diamond Band",
                 "subtitle": "18K Beaded Gold & Triple Baguette Ring",
-                "category": "Rings",
                 "metal": "18K Beaded Gold",
                 "image": "newArrivalBaguetteBand",
                 "hoverImage": "hoverBaguetteBand"
@@ -394,7 +381,6 @@
                 "id": "etoile-sculpted-gold-hoops",
                 "name": "Étoile Sculpted Gold Hoops",
                 "subtitle": "18K Two-Tone Rope-Edged Oval Hoops",
-                "category": "Earrings",
                 "metal": "18K Yellow & White Gold",
                 "image": "newArrivalHoops",
                 "hoverImage": "hoverHoops"
@@ -403,7 +389,6 @@
                 "id": "sovereign-braided-bracelet",
                 "name": "Sovereign Braided Bracelet",
                 "subtitle": "18K Hand-Braided Gold & Signature Toggle Bracelet",
-                "category": "Bracelets",
                 "metal": "18K Braided Gold",
                 "image": "newArrivalBraidedBracelet",
                 "hoverImage": "hoverBraidedBracelet"
@@ -422,7 +407,6 @@
               {
                 "id": "rings",
                 "title": "Rings",
-                "category": "Rings",
                 "image": "jewelleryRings",
                 "hoverImage": "jewelleryRingsHover",
                 "alt": "Aurelle Luxury 18K Gold and Diamond Rings Collection",
@@ -431,7 +415,6 @@
               {
                 "id": "necklaces",
                 "title": "Necklaces",
-                "category": "Necklaces",
                 "image": "jewelleryNecklaces",
                 "hoverImage": "jewelleryNecklacesHover",
                 "alt": "Aurelle Sculpted Gold and Diamond Necklaces Collection",
@@ -440,7 +423,6 @@
               {
                 "id": "earrings",
                 "title": "Earrings",
-                "category": "Earrings",
                 "image": "jewelleryEarrings",
                 "hoverImage": "jewelleryEarringsHover",
                 "alt": "Aurelle Cascading Diamond Drop Earrings Collection",
@@ -449,7 +431,6 @@
               {
                 "id": "bracelets",
                 "title": "Bracelets",
-                "category": "Bracelets",
                 "image": "jewelleryBracelets",
                 "hoverImage": "jewelleryBraceletsHover",
                 "alt": "Aurelle Handcrafted 22K Gold Bracelets and Bangles Collection",
@@ -468,27 +449,21 @@
             "items": [
               {
                 "id": "royal-heritage",
-                "number": "01",
                 "title": "ROYAL HERITAGE",
                 "image": "collectionRoyalHeritage",
-                "alt": "Aurelle Royal Heritage — Colombian emerald and white diamond royal suite",
-                "categoryFilter": "Necklaces"
+                "alt": "Aurelle Royal Heritage — Colombian emerald and white diamond royal suite"
               },
               {
                 "id": "nocturne",
-                "number": "02",
                 "title": "NOCTURNE",
                 "image": "collectionNocturne",
-                "alt": "Aurelle Nocturne — Brilliant white diamond evening collar in midnight mist",
-                "categoryFilter": "Rings"
+                "alt": "Aurelle Nocturne — Brilliant white diamond evening collar in midnight mist"
               },
               {
                 "id": "sculptural-gold",
-                "number": "03",
                 "title": "SCULPTURAL GOLD",
                 "image": "collectionSculpturalGold",
-                "alt": "Aurelle Sculptural Gold — 22K sculpted golden lotus collar and drop earrings",
-                "categoryFilter": "Bracelets"
+                "alt": "Aurelle Sculptural Gold — 22K sculpted golden lotus collar and drop earrings"
               }
             ]
           }

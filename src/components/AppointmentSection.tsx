@@ -21,7 +21,7 @@ export default function AppointmentSection() {
   return (
     <section
       id={CONTACT_DATA.sectionId}
-      className="w-full bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
+      className="w-full scroll-mt-[74px] sm:scroll-mt-[84px] xl:scroll-mt-[88px] bg-[#0B0909] border-t border-[#2E4540] overflow-hidden"
     >
       <div className="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2">
         {/* Boutique image */}
